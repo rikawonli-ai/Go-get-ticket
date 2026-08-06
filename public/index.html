@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Get Ticket · 教学购票实验室</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav><span class="brand">GO / GET / TICKET</span><span class="badge">教学沙盒</span></nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">CONCERT TICKETING LAB</p>
+        <h1>亲手走完一次<br><em>高并发购票流程</em></h1>
+        <p class="intro">这不是连接真实平台的抢票器。它把排队、锁库存、下单、支付和出票变成可观察的学习实验。</p>
+      </div>
+      <div class="poster"><span>LIVE</span><strong>2026</strong><small>SHANGHAI · DEMO ONLY</small></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="event-card">
+      <div><p class="eyebrow">FEATURED EVENT</p><h2 id="event-title">载入中…</h2><p id="event-meta"></p></div>
+      <div class="inventory" id="inventory"></div>
+    </section>
+
+    <section class="lab">
+      <div class="steps" id="steps">
+        <button data-step="1" class="active"><b>01</b><span>进入队列</span></button>
+        <button data-step="2"><b>02</b><span>获得资格</span></button>
+        <button data-step="3"><b>03</b><span>锁定门票</span></button>
+        <button data-step="4"><b>04</b><span>确认订单</span></button>
+        <button data-step="5"><b>05</b><span>模拟支付</span></button>
+      </div>
+
+      <div class="workspace">
+        <div>
+          <p class="eyebrow">INTERACTIVE DEMO</p>
+          <h2 id="stage-title">第一步：进入虚拟队列</h2>
+          <p id="stage-help" class="muted">真实开售时，排队层负责削峰，保护后端库存和订单服务。</p>
+          <div id="action-panel"></div>
+          <p id="message" role="status"></p>
+        </div>
+        <aside>
+          <div class="aside-head"><span>实时状态</span><i id="live-dot"></i></div>
+          <pre id="state-view">等待操作…</pre>
+        </aside>
+      </div>
+    </section>
+
+    <section class="knowledge">
+      <p class="eyebrow">WHAT YOU ARE LEARNING</p>
+      <h2>每一步都对应一个真实系统问题</h2>
+      <div class="knowledge-grid">
+        <article><b>01</b><h3>流量削峰</h3><p>先排队再进入交易系统，避免开售瞬间击穿数据库。</p></article>
+        <article><b>02</b><h3>公平准入</h3><p>购买资格绑定会话，不能复制链接或重复使用。</p></article>
+        <article><b>03</b><h3>原子库存</h3><p>检查与扣减必须不可分割，锁票超时后自动释放。</p></article>
+        <article><b>04</b><h3>订单状态机</h3><p>订单从待支付进入已支付或超时关闭，路径明确可追踪。</p></article>
+        <article><b>05</b><h3>支付幂等</h3><p>重复支付通知只处理一次，避免重复扣款或重复出票。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>GO GET TICKET / EDUCATIONAL SANDBOX</span><button id="reset">重置实验</button></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

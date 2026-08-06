@@ -1,0 +1,13 @@
+{
+  "name": "go-get-ticket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "演唱会高并发购票流程教学演示",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
